@@ -1,0 +1,16 @@
+#!/bin/sh
+# dhcpcd sources hooks in order. Prepare the configuration synchronously before
+# the upstream 70-dhcpy6d hook writes its prefix environment and restarts dhcpy6d.
+# These templates use the current network state, not environment-prefix.
+# Keep variables and shell state isolated from the other dhcpcd hooks.
+(
+    case "${reason:-}" in
+        BOUND6|RENEW6|REBIND6)
+            # An absent configuration means dhcpy6d is not configured to run.
+            if [ -f /etc/dhcpy6d.conf ]; then
+                iconf repair /etc/default/dhcpy6d &&
+                    iconf repair /etc/dhcpy6d.conf
+            fi
+            ;;
+    esac
+)
