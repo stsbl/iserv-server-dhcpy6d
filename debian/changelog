@@ -1,3 +1,9 @@
+stsbl-iserv-server-dhcpy6d (26.11.29.2) unstable; urgency=medium
+
+  * Generate dhcpy6d configuration before the upstream prefix hook
+
+ -- Felix Jacobi <Felix@jacobi-hamburg.net>  Sun, 29 Nov 2026 16:31:45 +0100
+
 stsbl-iserv-server-dhcpy6d (26.11.29.1) unstable; urgency=medium
 
   * Apply interface and host-derived DHCPv6 configuration through IPv6 hooks.
